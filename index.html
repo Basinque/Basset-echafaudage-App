@@ -1,0 +1,3668 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Échafaudage • Devis &amp; Matériel R200</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --navy: #0f172a;
+      --accent: #ea580c;
+      --accent-hover: #c2410c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fed7aa;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 84px;
+      overflow-x: clip;
+      touch-action: pan-y;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0b1324 0%, #172554 55%, #0f172a 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.28);
+    }
+
+    .header-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #fb923c;
+      box-shadow: 0 0 10px rgba(251, 146, 60, 0.85);
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(2, 6, 23, 0.25);
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .hamburger-btn:hover,
+    .hamburger-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .hamburger-lines {
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 15px;
+      height: 11px;
+    }
+
+    .hamburger-lines span {
+      display: block;
+      width: 100%;
+      height: 1.8px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+
+    .bottom-pill-nav {
+      --pill-progress: 0;
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      z-index: 36;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4px;
+      width: min(356px, calc(100vw - 24px));
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .bottom-pill-nav .tab-thumb {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc(50% - 7px);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      border: 1px solid rgba(154, 52, 18, 0.45);
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45), 0 2px 6px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(0px, 0px, 0px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .bottom-pill-nav .tab-btn {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+      background: transparent;
+      color: #0f172a;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: color 0.12s linear, transform 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .bottom-pill-nav .tab-btn.active {
+      color: #ffffff;
+    }
+
+    /* Live progressive text color during swipe/drag (--pill-progress goes 0 -> 1) */
+    .bottom-pill-nav.swiping .tab-btn[data-tab="prix"] {
+      color: color-mix(in srgb, #ffffff calc((1 - var(--pill-progress)) * 100%), #0f172a);
+    }
+
+    .bottom-pill-nav.swiping .tab-btn[data-tab="materiel"] {
+      color: color-mix(in srgb, #ffffff calc(var(--pill-progress) * 100%), #0f172a);
+    }
+
+    body.drawer-is-open .bottom-pill-nav {
+      opacity: 0;
+      transform: translate(-50%, 14px);
+      pointer-events: none;
+    }
+
+    /* Position floating loaded bubble cleanly above the bottom pill */
+    .floating-loaded-bubble {
+      right: 14px;
+      bottom: calc(max(14px, env(safe-area-inset-bottom)) + 64px);
+    }
+
+    .tab-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 8px);
+      background: var(--accent);
+      border-radius: 9px;
+      box-shadow: 0 2px 8px rgba(234, 88, 12, 0.35);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate3d(0px, 0px, 0px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      background: transparent;
+      color: #cbd5e1;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .tab-btn.active {
+      background: transparent;
+      color: #ffffff;
+      box-shadow: none;
+    }
+
+    .tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.52);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 45;
+      opacity: 0;
+      transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+      animation: backdropFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .drawer-menu {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: min(356px, calc(100vw - 20px));
+      height: auto;
+      max-height: calc(100vh - 20px);
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--ink);
+      z-index: 50;
+      border-radius: 20px;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      box-shadow: -12px 12px 38px rgba(2, 6, 23, 0.26), 0 2px 8px rgba(15, 23, 42, 0.08);
+      transform: translateX(calc(100% + 24px));
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      will-change: transform;
+    }
+
+    .drawer-menu.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #0b1324 0%, #172554 60%, #0f172a 100%);
+      color: #ffffff;
+      padding: 15px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      flex-shrink: 0;
+    }
+
+    .drawer-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .drawer-eyebrow {
+      font-size: 0.64rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fdba74;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+    }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.16s ease, transform 0.14s ease, border-color 0.16s ease;
+    }
+
+    .drawer-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .drawer-close:active {
+      transform: scale(0.93);
+    }
+
+    .drawer-body {
+      padding: 14px 14px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    .drawer-group-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .drawer-section-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin: 0 0 10px;
+    }
+
+    .drawer-section-label::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .drawer-form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .drawer-field {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .drawer-field:focus-within {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
+    }
+
+    .drawer-field label {
+      font-size: 0.78rem;
+      font-weight: 650;
+      color: #1e293b;
+      line-height: 1.25;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .drawer-input-box {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 118px;
+      flex-shrink: 0;
+    }
+
+    .drawer-menu input[type="number"] {
+      width: 100% !important;
+      padding: 6px 40px 6px 8px !important;
+      font-size: 0.88rem !important;
+      font-weight: 800 !important;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+    }
+
+    .drawer-menu input[type="number"]:focus {
+      border-color: var(--accent) !important;
+    }
+
+    .drawer-unit {
+      position: absolute;
+      right: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .drawer-footer-actions {
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
+    .drawer-reset-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+      color: #b91c1c;
+      font-size: 0.82rem;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+    }
+
+    .drawer-reset-btn:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .drawer-reset-btn:active {
+      transform: scale(0.98);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 14px 14px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes tabSlideFromRight {
+      from {
+        opacity: 0.35;
+        transform: translate3d(38px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes tabSlideFromLeft {
+      from {
+        opacity: 0.35;
+        transform: translate3d(-38px, 0, 0);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .tab-panel.tab-animating-right {
+      animation: tabSlideFromRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .tab-panel.tab-animating-left {
+      animation: tabSlideFromLeft 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+      will-change: transform, opacity;
+    }
+
+    .dims-dropdown-spacer {
+      height: 54px;
+      margin: 0 0 14px;
+      pointer-events: none;
+    }
+
+    .dims-dropdown-wrap {
+      --dd-bg: #e2e8f0;
+      --dd-panel-bg: #cbd5e1;
+      --dd-border: rgba(15, 23, 42, 0.2);
+      --dd-border-active: rgba(15, 118, 110, 0.45);
+      --dd-ink: #0f172a;
+      --dd-muted: #334155;
+      --dd-accent: #0f766e;
+      --dd-accent-dark: #115e59;
+      --dd-accent-soft: #f0fdfa;
+      --dd-accent-border: #99f6e4;
+      position: fixed !important;
+      top: 58px;
+      left: 50% !important;
+      right: auto !important;
+      transform: translate3d(-50%, 0, 0) !important;
+      backface-visibility: hidden;
+      contain: layout style;
+      width: min(812px, calc(100vw - 14px));
+      z-index: 25;
+      margin: 0;
+      border-radius: 14px;
+      background: var(--dd-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--dd-border);
+      box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .dims-dropdown-wrap.is-open {
+      border-color: var(--dd-border-active);
+      box-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.16), 0 4px 10px -2px rgba(15, 118, 110, 0.1);
+    }
+
+    .dims-dropdown-toggle {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: transparent;
+      border: none;
+      padding: 6px 8px 4px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--dd-ink);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease;
+      touch-action: manipulation;
+    }
+
+    .dims-dropdown-toggle:hover {
+      background: rgba(248, 250, 252, 0.75);
+    }
+
+    .dims-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      gap: 0;
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .dims-summary-metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 1px;
+      padding: 6px 6px;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      border-right: 1px solid #e2e8f0;
+      transition: background 0.15s ease;
+    }
+
+    .dims-summary-metric:last-child {
+      border-right: none;
+    }
+
+    .dims-summary-metric .metric-k {
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dims-summary-metric .metric-v {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #0f172a;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dims-summary-metric.is-surface {
+      background: #f0fdfa;
+    }
+
+    .dims-summary-metric.is-surface .metric-k {
+      color: #0f766e;
+    }
+
+    .dims-summary-metric.is-surface .metric-v {
+      color: #115e59;
+    }
+
+    @media (max-width: 540px) {
+      .dims-summary-bar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .dims-summary-metric {
+        padding: 5px 4px;
+      }
+      .dims-summary-metric .metric-v {
+        font-size: 0.78rem;
+      }
+    }
+
+    .dims-summary-right {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      align-self: center;
+      gap: 4px;
+      margin-top: 5px;
+      padding: 4px 10px 2px;
+      border-radius: 999px;
+      background: transparent;
+      border: none;
+      transition: color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .dims-edit-hint {
+      font-size: 0.64rem;
+      font-weight: 650;
+      color: #64748b;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .dims-dropdown-toggle:hover .dims-edit-hint,
+    .dims-dropdown-toggle[aria-expanded="true"] .dims-edit-hint {
+      color: #0f766e;
+    }
+
+    .dims-dropdown-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 12px;
+      height: 12px;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.46rem;
+      font-weight: 800;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .dims-dropdown-toggle[aria-expanded="true"] .dims-dropdown-chevron {
+      transform: rotate(180deg);
+      color: #0f766e;
+    }
+
+    .dims-dropdown-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      background: var(--dd-panel-bg);
+      border-top: 1px solid transparent;
+      padding: 0 12px;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        visibility 0s linear 0.42s;
+      will-change: grid-template-rows, opacity, transform;
+    }
+
+    .dims-dropdown-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      border-top-color: var(--dd-border);
+      padding: 12px;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.25s ease,
+        visibility 0s linear 0s;
+    }
+
+    .dims-dropdown-panel.closing {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-6px);
+      border-top-color: transparent;
+      padding: 0 12px;
+      visibility: visible;
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        visibility 0s linear 0.38s;
+    }
+
+    .dims-dropdown-inner {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .dims-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .dims-card {
+      min-width: 0;
+      background: #ffffff;
+      border: 1px solid var(--dd-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .dims-card:focus-within {
+      border-color: var(--dd-accent);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+    }
+
+    .dims-card.dims-card-hero {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 70%);
+      border-color: var(--dd-accent-border);
+    }
+
+    .dims-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dims-card-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--dd-muted);
+    }
+
+    .dims-card-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--dd-accent-dark);
+      background: var(--dd-accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .dims-card-value {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--dd-ink);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .dims-card.dims-card-hero .dims-card-value {
+      font-size: 1.5rem;
+      color: var(--dd-accent-dark);
+    }
+
+    .dims-card-sub {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--dd-muted);
+    }
+
+    .dims-card-edit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .dims-card-edit label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .dims-input-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 98px;
+    }
+
+    .dims-card-input {
+      width: 100% !important;
+      padding: 6px 24px 6px 8px !important;
+      font-size: 0.9rem !important;
+      font-weight: 800 !important;
+      font-variant-numeric: tabular-nums;
+      border-radius: 9px !important;
+      border: 1.5px solid #cbd5e1 !important;
+      background: #f8fafc !important;
+      color: var(--dd-ink) !important;
+      transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .dims-card-input:focus {
+      border-color: var(--dd-accent) !important;
+      background: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15) !important;
+    }
+
+    .dims-input-unit {
+      position: absolute;
+      right: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--dd-muted);
+      pointer-events: none;
+    }
+
+    @media (max-width: 500px) {
+      .dims-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .dims-card {
+        padding: 10px 10px;
+        gap: 6px;
+      }
+      .dims-card-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+      .dims-card-value {
+        font-size: 1.12rem;
+      }
+      .dims-card-edit {
+        gap: 6px;
+      }
+      .dims-input-wrap {
+        width: 78px;
+        flex-shrink: 0;
+      }
+      .dims-card-input {
+        padding: 5px 20px 5px 6px !important;
+        font-size: 0.84rem !important;
+      }
+      .dims-card.dims-card-hero {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 12px;
+      }
+      .dims-card.dims-card-hero .dims-card-value {
+        font-size: 1.24rem;
+        white-space: nowrap;
+      }
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-value.accent {
+      color: var(--accent);
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 13px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .field .hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+    }
+
+    .constraint-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .constraint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+    }
+
+    .constraint-row.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .constraint-info {
+      flex: 1;
+    }
+
+    .constraint-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .constraint-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .constraint-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .rate-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .rate-pill.active {
+      background: #ffedd5;
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .toggle-btn {
+      min-width: 62px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #94a3b8;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .toggle-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .toggle-btn:active {
+      transform: scale(0.94);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+      touch-action: manipulation;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: #ffffff;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:hover:not(.cat-row):not(.total-row) {
+      background: #fafafa;
+    }
+
+    .check-col {
+      width: 34px;
+      text-align: center;
+      padding-left: 6px !important;
+      padding-right: 6px !important;
+    }
+
+    .mat-check-input {
+      width: 14px;
+      height: 14px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+
+    .mat-check-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: transparent;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .mat-check-btn.checked {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+
+    tbody tr.loaded-row {
+      background: #f0fdf4 !important;
+    }
+
+    tbody tr.loaded-row td:not(.check-col) {
+      opacity: 0.72;
+    }
+
+    tbody tr.loaded-row .loaded-strike {
+      text-decoration: line-through;
+      color: #15803d;
+    }
+
+    .loaded-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      vertical-align: middle;
+    }
+
+    .checklist-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .checklist-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini {
+      background: var(--surface-subtle);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-mini:hover {
+      background: #e2e8f0;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cat-row td {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.8rem;
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+
+    .qte-poids-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.15;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .qty-emphasis {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .weight-muted {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .unit-weight-subtle {
+      display: inline-block;
+      margin-top: 1px;
+      font-size: 0.66rem;
+      font-weight: 400;
+      color: #94a3b8;
+      opacity: 0.78;
+    }
+
+    .floating-loaded-bubble {
+      position: fixed;
+      right: 14px;
+      bottom: calc(max(14px, env(safe-area-inset-bottom)) + 64px);
+      z-index: 35;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.38s,
+        border-color 0.2s ease;
+      will-change: opacity, transform;
+    }
+
+    .floating-loaded-bubble.complete {
+      border-color: #22c55e;
+    }
+
+    body.tab-materiel-active .floating-loaded-bubble {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s,
+        border-color 0.2s ease;
+    }
+
+    body.tab-materiel-active.drawer-is-open .floating-loaded-bubble {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.32s,
+        border-color 0.2s ease;
+    }
+
+    .floating-loaded-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ef4444;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .floating-loaded-bubble.complete .floating-loaded-dot {
+      background: #22c55e;
+    }
+
+    .floating-loaded-count {
+      color: #fca5a5;
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s ease;
+    }
+
+    .floating-loaded-bubble.complete .floating-loaded-count {
+      color: #86efac;
+    }
+
+    .checklist-footer-summary {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+      font-weight: 650;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .total-row .qty-emphasis,
+    .total-row .weight-muted {
+      color: #ffffff;
+    }
+
+    .total-row .weight-muted {
+      opacity: 0.8;
+    }
+
+    .total-row td {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .note-box {
+      background: var(--surface-subtle);
+      border-left: 3.5px solid var(--accent);
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .card-dropdown-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      color: inherit;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+    }
+
+    .card-dropdown-toggle-left {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-dropdown-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.7rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .card-dropdown-toggle[aria-expanded="true"] .card-dropdown-chevron {
+      transform: rotate(180deg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .card-dropdown-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-4px);
+      padding-top: 0;
+      margin-top: 0;
+      border-top: 1px solid transparent;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        padding-top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        visibility 0s linear 0.36s;
+      will-change: grid-template-rows, opacity, transform;
+    }
+
+    .card-dropdown-panel > * {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .card-dropdown-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top-color: var(--border);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        padding-top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        margin-top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        visibility 0s linear 0s;
+    }
+
+    .devis-info-dropdown {
+      margin-top: 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+
+    .devis-info-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-subtle);
+      border: none;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .devis-info-toggle:hover {
+      background: #eef2f6;
+    }
+
+    .devis-info-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.68rem;
+      font-weight: 800;
+      transition: transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .devis-info-toggle[aria-expanded="true"] .devis-info-chevron {
+      transform: rotate(180deg);
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .devis-info-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-4px);
+      padding: 0 13px;
+      border-top: 1px solid transparent;
+      background: #ffffff;
+      overflow: hidden;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        visibility 0s linear 0.36s;
+      will-change: grid-template-rows, opacity, transform;
+    }
+
+    .devis-info-panel > * {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .devis-info-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0);
+      padding: 0 13px 12px;
+      border-top-color: var(--border);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        padding 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.22s ease,
+        visibility 0s linear 0s;
+    }
+
+    .devis-info-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .devis-info-list strong {
+      color: var(--ink);
+    }
+
+    .schema-2d-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .schema-2d-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .schema-2d-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .schema-2d-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .schema-2d-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .schema-2d-badge.neutral {
+      background: var(--surface-subtle);
+      color: var(--muted);
+      border-color: var(--border);
+    }
+
+    .schema-2d-viewport {
+      background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      overflow-x: auto;
+    }
+
+    .schema-2d-svg {
+      display: block;
+      width: 100%;
+      min-width: 280px;
+      height: auto;
+      max-height: 260px;
+    }
+
+    .schema-2d-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .schema-2d-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .schema-2d-swatch {
+      width: 12px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    @media (max-width: 520px) {
+      .kpi-value {
+        font-size: 1.18rem;
+      }
+      .card {
+        padding: 13px;
+      }
+      .table-wrap {
+        overflow-x: hidden;
+      }
+      table.mat-table {
+        table-layout: fixed;
+        width: 100%;
+      }
+      table.mat-table th.check-col,
+      table.mat-table td.check-col {
+        width: 28px;
+        padding-left: 4px !important;
+        padding-right: 3px !important;
+      }
+      table.mat-table th.ref-col,
+      table.mat-table td.ref-col {
+        width: 74px;
+        padding-left: 5px;
+        padding-right: 5px;
+        font-size: 0.68rem;
+        white-space: nowrap;
+      }
+      table.mat-table th.name-col,
+      table.mat-table td.name-col {
+        width: auto;
+        padding-left: 7px;
+        padding-right: 6px;
+      }
+      table.mat-table th.qte-poids-col,
+      table.mat-table td.qte-poids-cell {
+        width: 68px;
+        padding-left: 4px;
+        padding-right: 7px;
+        white-space: nowrap;
+      }
+      table.mat-table th.qte-poids-col {
+        font-size: 0.64rem;
+        letter-spacing: 0;
+      }
+      table.mat-table .qty-emphasis {
+        font-size: 0.88rem;
+      }
+      table.mat-table .weight-muted {
+        font-size: 0.66rem;
+      }
+      th, td {
+        padding: 10px 8px;
+        font-size: 0.78rem;
+        overflow-wrap: break-word;
+      }
+      th.num, td.num {
+        white-space: nowrap;
+      }
+      table.devis-table {
+        table-layout: fixed;
+        width: 100%;
+      }
+      table.devis-table th,
+      table.devis-table td {
+        padding: 9px 6px;
+        font-size: 0.74rem;
+      }
+      table.devis-table th:first-child,
+      table.devis-table td:first-child {
+        width: 34%;
+        padding-left: 8px;
+        padding-right: 6px;
+      }
+      table.devis-table th:nth-child(2),
+      table.devis-table td:nth-child(2) {
+        width: 21%;
+        padding-left: 4px;
+        padding-right: 4px;
+        font-size: 0.7rem;
+      }
+      table.devis-table th:nth-child(3),
+      table.devis-table td:nth-child(3) {
+        width: 21%;
+        padding-left: 4px;
+        padding-right: 4px;
+        font-size: 0.7rem;
+      }
+      table.devis-table th:nth-child(4),
+      table.devis-table td:nth-child(4) {
+        width: 24%;
+        padding-left: 4px;
+        padding-right: 8px;
+        font-size: 0.73rem;
+      }
+      table.devis-table .total-row td {
+        font-size: 0.78rem;
+        padding-top: 11px;
+        padding-bottom: 11px;
+      }
+      .constraint-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .constraint-right {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @keyframes backdropFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <h1>Échafaudages Basset</h1>
+        <button type="button" class="hamburger-btn" id="btn-menu-toggle" aria-label="Ouvrir le menu et les paramètres de calcul" aria-expanded="false">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+          <span>Paramètres</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer-menu" id="drawer-menu" aria-label="Menu et paramètres de calculs">
+    <div class="drawer-header">
+      <div class="drawer-title-wrap">
+        <span class="drawer-eyebrow">Échafaudages Basset</span>
+        <h2 class="drawer-title">Paramètres de calculs</h2>
+      </div>
+      <button type="button" class="drawer-close" id="btn-drawer-close" aria-label="Fermer le menu">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-group-card">
+        <div class="drawer-section-label">Montage &amp; location</div>
+        <div class="drawer-form-grid">
+          <div class="drawer-field">
+            <label for="t-montage">Montage &amp; démontage</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-montage" step="0.5" min="0" value="20" />
+              <span class="drawer-unit">€/m²</span>
+            </span>
+          </div>
+          <div class="drawer-field">
+            <label for="t-forfait-loc">Forfait loc. ≤ 4 sem.</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-forfait-loc" step="0.5" min="0" value="0" />
+              <span class="drawer-unit">€/m²</span>
+            </span>
+          </div>
+          <div class="drawer-field">
+            <label for="t-sem-supp">Sem. supp. &gt; 4 sem.</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-sem-supp" step="0.5" min="0" value="2.5" />
+              <span class="drawer-unit">€/m²</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-group-card">
+        <div class="drawer-section-label">Transport &amp; capacité</div>
+        <div class="drawer-form-grid">
+          <div class="drawer-field">
+            <label for="t-trp-forfait">Forfait / camion</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-trp-forfait" step="5" min="0" value="200" />
+              <span class="drawer-unit">€</span>
+            </span>
+          </div>
+          <div class="drawer-field">
+            <label for="t-trp-seuil">Seuil inclus</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-trp-seuil" step="1" min="0" value="30" />
+              <span class="drawer-unit">km</span>
+            </span>
+          </div>
+          <div class="drawer-field">
+            <label for="t-trp-km">Tarif km supp.</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-trp-km" step="0.1" min="0" value="2.5" />
+              <span class="drawer-unit">€/km</span>
+            </span>
+          </div>
+          <div class="drawer-field">
+            <label for="t-cap-camion">Capacité camion</label>
+            <span class="drawer-input-box">
+              <input type="number" id="t-cap-camion" step="10" min="1" value="120" />
+              <span class="drawer-unit">m²</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer-actions">
+        <button type="button" class="drawer-reset-btn" id="btn-reset-all-params">
+          <span aria-hidden="true">↺</span>
+          <span>Réinitialiser les paramètres</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="dims-dropdown-wrap" id="shared-dims-dropdown">
+      <button type="button" class="dims-dropdown-toggle" id="btn-dims-dropdown" aria-expanded="false" aria-controls="dims-dropdown-panel">
+        <span class="dims-summary-bar" id="sync-status-text"></span>
+        <span class="dims-summary-right">
+          <span class="dims-edit-hint" id="dims-toggle-label">Modifier</span>
+          <span class="dims-dropdown-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="dims-dropdown-panel" id="dims-dropdown-panel">
+        <div class="dims-dropdown-inner">
+          <div class="dims-cards-grid">
+            <div class="dims-card">
+              <div class="dims-card-top">
+                <span class="dims-card-label">Longueur façade</span>
+                <span class="dims-card-pill" id="dd-card-travees">4 travées</span>
+              </div>
+              <div class="dims-card-value" id="dd-card-long">12 m</div>
+              <div class="dims-card-edit">
+                <label for="p-longueur">Saisie</label>
+                <span class="dims-input-wrap">
+                  <input type="number" class="dims-card-input" id="p-longueur" step="0.5" min="0" value="12" />
+                  <span class="dims-input-unit">m</span>
+                </span>
+              </div>
+            </div>
+            <div class="dims-card">
+              <div class="dims-card-top">
+                <span class="dims-card-label">Hauteur plancher</span>
+                <span class="dims-card-pill" id="dd-card-travail">Travail 7,0 m</span>
+              </div>
+              <div class="dims-card-value" id="dd-card-haut">5,0 m</div>
+              <div class="dims-card-edit">
+                <label for="p-hauteur">Saisie</label>
+                <span class="dims-input-wrap">
+                  <input type="number" class="dims-card-input" id="p-hauteur" step="0.5" min="0" value="5" />
+                  <span class="dims-input-unit">m</span>
+                </span>
+              </div>
+            </div>
+            <div class="dims-card dims-card-hero">
+              <div>
+                <div class="dims-card-label">Surface couverte</div>
+                <div class="dims-card-sub" id="dd-card-portee">Portée 12 m × Élev. 7,0 m</div>
+              </div>
+              <div class="dims-card-value" id="dd-card-surface">84,00 m²</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dims-dropdown-spacer" id="shared-dims-spacer" aria-hidden="true"></div>
+
+    <!-- ==================== ONGLET 1 : CALCULATEUR DE PRIX ==================== -->
+    <section id="tab-prix" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total net à payer</div>
+          <div class="kpi-value accent" id="prix-kpi-total">1 880,00 €</div>
+          <div class="kpi-sub" id="prix-kpi-moyen">22,38 € / m²</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 0;">
+          <button type="button" class="card-dropdown-toggle" id="btn-duree-dropdown" aria-expanded="false" aria-controls="panel-duree-dropdown">
+            <span class="card-dropdown-toggle-left">
+              <span>Durée &amp; distance du chantier</span>
+            </span>
+            <span class="card-dropdown-chevron" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <div class="card-dropdown-panel" id="panel-duree-dropdown">
+          <div class="form-grid">
+            <div class="field">
+              <label for="p-duree">Durée prévisionnelle (semaines)</label>
+              <input type="number" id="p-duree" step="1" min="0" value="1" />
+            </div>
+            <div class="field">
+              <label for="p-distance">Distance aller simple (km)</label>
+              <input type="number" id="p-distance" step="1" min="0" value="20" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 0;">
+          <button type="button" class="card-dropdown-toggle" id="btn-contraintes-dropdown" aria-expanded="false" aria-controls="panel-contraintes-dropdown">
+            <span class="card-dropdown-toggle-left">
+              <span>Contraintes techniques &amp; majorations</span>
+              <span class="rate-pill" id="p-cumul-badge">0 contrainte • 0 %</span>
+            </span>
+            <span class="card-dropdown-chevron" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <div class="card-dropdown-panel" id="panel-contraintes-dropdown">
+          <div class="constraint-list" id="p-constraints-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Devis estimatif détaillé</span>
+        </div>
+        <div class="table-wrap">
+          <table class="devis-table">
+            <thead>
+              <tr>
+                <th>Poste</th>
+                <th class="num">Base</th>
+                <th class="num">Tarif / Taux</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="p-devis-tbody"></tbody>
+          </table>
+        </div>
+                <div class="devis-info-dropdown" id="p-devis-info-dropdown">
+          <button type="button" class="devis-info-toggle" id="btn-devis-info-toggle" aria-expanded="false" aria-controls="p-devis-info-panel">
+            <span>Détails du calcul &amp; informations du devis</span>
+            <span class="devis-info-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="devis-info-panel" id="p-devis-info-panel">
+            <ul class="devis-info-list" id="p-devis-info-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ONGLET 2 : CALCULATEUR MATÉRIEL R200 ==================== -->
+    <section id="tab-materiel" class="tab-panel">
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 0;">
+          <button type="button" class="card-dropdown-toggle" id="btn-config-dropdown" aria-expanded="false" aria-controls="panel-config-dropdown">
+            <span class="card-dropdown-toggle-left">
+              <span>Configuration technique (Comabi R200 • 3,00 m)</span>
+            </span>
+            <span class="card-dropdown-chevron" aria-hidden="true">▼</span>
+          </button>
+        </div>
+        <div class="card-dropdown-panel" id="panel-config-dropdown">
+          <div class="form-grid">
+            <div class="field">
+              <label for="m-acces">Nombre de colonnes d'accès</label>
+              <input type="number" id="m-acces" step="1" min="0" value="1" />
+            </div>
+            <div class="field">
+              <label for="m-config">Configuration d'accès</label>
+              <select id="m-config">
+                <option value="Échafaudage couverture" selected>Échafaudage couverture</option>
+                <option value="Tout accès">Tout accès</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-structure">Type de structure verticale</label>
+              <select id="m-structure">
+                <option value="Poteaux + moises" selected>Poteaux + moises</option>
+                <option value="Cadres en H">Cadres en H</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-garde">Type de protection collective</label>
+              <select id="m-garde">
+                <option value="Lisses simples" selected>Lisses simples</option>
+                <option value="MDS Fusio 300 / Securit'up 300">MDS Fusio 300 / Securit'up 300</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-ext">Protection latérale d'extrémité (0,80 m)</label>
+              <select id="m-ext">
+                <option value="Lisses d'extrémité (0,80 m)" selected>Lisses d'extrémité (0,80 m)</option>
+                <option value="Garde-corps monobloc 0,80 m">Garde-corps monobloc 0,80 m</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="m-habillage">Habillage / Amarrage (EN 12810)</label>
+              <select id="m-habillage">
+                <option value="Échafaudage nu (1 / 24 m²)" selected>Échafaudage nu (1 / 24 m²)</option>
+                <option value="Filet / Bâche (1 / 12 m²)">Filet / Bâche (1 / 12 m²)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="schema-2d-card">
+        <div class="schema-2d-header">
+          <h2 class="schema-2d-title">Aperçu 2D • Niveaux &amp; travées</h2>
+          <div class="schema-2d-meta" id="schema-2d-meta"></div>
+        </div>
+        <div class="schema-2d-viewport">
+          <svg class="schema-2d-svg" id="schema-2d-svg" viewBox="0 0 640 220" role="img" aria-label="Aperçu 2D des niveaux et travées de l'échafaudage"></svg>
+        </div>
+        <div class="schema-2d-legend">
+          <span class="schema-2d-legend-item"><span class="schema-2d-swatch" style="background:#0f172a;"></span>Montants &amp; sol</span>
+          <span class="schema-2d-legend-item"><span class="schema-2d-swatch" style="background:#ea580c;"></span>Planchers (niveaux)</span>
+          <span class="schema-2d-legend-item"><span class="schema-2d-swatch" style="background:#0284c7;"></span>Diagonales</span>
+          <span class="schema-2d-legend-item"><span class="schema-2d-swatch" style="background:#16a34a;"></span>Échelle / trappe</span>
+          <span id="schema-2d-scale-note">1 travée = 3,00 m • 1 niveau = 2,00 m</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>Liste du matériel &amp; bordereau</span>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="rate-pill" id="m-total-pieces-badge">0 pièces</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="mat-table">
+            <thead>
+              <tr>
+                <th class="check-col" title="Matériel chargé" aria-label="Matériel chargé"></th>
+                <th class="ref-col">Réf.</th>
+                <th class="name-col">Désignation</th>
+                <th class="num qte-poids-col">Qté / Poids</th>
+              </tr>
+            </thead>
+            <tbody id="m-nomenclature-tbody"></tbody>
+          </table>
+        </div>
+        <div class="checklist-footer-summary">
+          <div style="display:flex; flex-direction:column; gap:6px; width:100%;">
+            <span id="m-loaded-weight-summary">Chargé : 0,0 kg / 0,0 kg</span>
+            <div class="checklist-toolbar" style="margin-bottom:0; margin-top:2px;">
+              <span>Sélection globale</span>
+              <div class="checklist-actions">
+                <button type="button" class="btn-mini" id="btn-check-all-loaded">Tout cocher</button>
+                <button type="button" class="btn-mini" id="btn-uncheck-all-loaded">Tout décocher</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Poids total estimé</div>
+          <div class="kpi-value accent" id="m-kpi-poids">1 398 kg</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+      <div class="floating-loaded-bubble" id="m-floating-loaded-bubble" aria-live="polite">
+        <span class="floating-loaded-dot" aria-hidden="true"></span>
+        <span class="floating-loaded-count" id="m-floating-loaded-count">0 / 0</span>
+        <span>chargé(s)</span>
+      </div>
+  <nav class="bottom-pill-nav tabs" role="tablist" aria-label="Sélection des onglets">
+    <div class="tab-thumb" id="tab-active-thumb" aria-hidden="true"></div>
+    <button type="button" class="tab-btn active" id="btn-tab-prix" data-tab="prix">Devis &amp; Prix (€)</button>
+    <button type="button" class="tab-btn" id="btn-tab-materiel" data-tab="materiel">Matériel R200 (3 m)</button>
+  </nav>
+
+  <script>
+    (function () {
+      const CONSTRAINTS = [
+        {
+          id: "dif-01",
+          ref: "DIF-01",
+          name: "Accès difficile / portage manuel",
+          rate: 0.15,
+          desc: "Portage manuel > 30 m, cour fermée sans accès camion ou escaliers étroits",
+          active: false
+        },
+        {
+          id: "dif-02",
+          ref: "DIF-02",
+          name: "Sol en pente / dénivelé / calage complexe",
+          rate: 0.10,
+          desc: "Pente > 5 %, escaliers extérieurs ou calage par vérins rallongés",
+          active: false
+        },
+        {
+          id: "dif-03",
+          ref: "DIF-03",
+          name: "Débord de toit / balcon / obstacles en façade",
+          rate: 0.15,
+          desc: "Consoles déportées, franchissement d'avancées de toit ou de balcons",
+          active: false
+        },
+        {
+          id: "dif-04",
+          ref: "DIF-04",
+          name: "Grande hauteur (supérieure à 12 m)",
+          rate: 0.20,
+          desc: "Hauteur > 12 m nécessitant amarrages renforcés et levage mécanisé",
+          active: false
+        },
+        {
+          id: "dif-05",
+          ref: "DIF-05",
+          name: "Pose sur voie publique (emprise / bâchage)",
+          rate: 0.15,
+          desc: "Passage piétons sous tunnel sécurisé et pose de filet pare-gravats / bâche",
+          active: false
+        },
+        {
+          id: "dif-06",
+          ref: "DIF-06",
+          name: "Échafaudage tous accès (sécurités à tous les niveaux)",
+          rate: 0.20,
+          desc: "Synchronisé avec la configuration d'accès (Couverture = Non, Tout accès = Oui)",
+          active: false
+        }
+      ];
+
+      const R200_ITEMS = [
+        { cat: "1. Éléments d'appui & socles au sol", ref: "RCM23/24", name: "Socle à vis articulé", unit: "U", weight: 3.5 },
+        { cat: "1. Éléments d'appui & socles au sol", ref: "CAL-50", name: "Cale bois", unit: "U", weight: 1.2 },
+        { cat: "1. Éléments d'appui & socles au sol", ref: "R1-120", name: "Cadre de départ en U 1,20 m", unit: "U", weight: 9.5 },
+
+        { cat: "2. Structure verticale & élévation", ref: "R3-200", name: "Cadre H 2,00 × 0,80 m", unit: "U", weight: 15.9 },
+        { cat: "2. Structure verticale & élévation", ref: "CAS-200", name: "Cadre asymétrique 2,00 / 1,00 × 0,80 m", unit: "U", weight: 13.8 },
+        { cat: "2. Structure verticale & élévation", ref: "POT-200", name: "Poteau vertical 2,00 m", unit: "U", weight: 6.5 },
+        { cat: "2. Structure verticale & élévation", ref: "MOI-080", name: "Moise 0,80 m", unit: "U", weight: 2.9 },
+        { cat: "2. Structure verticale & élévation", ref: "LON-300", name: "Longeron 3,00 m", unit: "U", weight: 5.1 },
+        { cat: "2. Structure verticale & élévation", ref: "POT-100", name: "Montant 1,00 m", unit: "U", weight: 3.5 },
+
+        { cat: "3. Planchers & circulation intérieure", ref: "RCE300", name: "Plancher acier 3,00 m", unit: "U", weight: 19.0 },
+        { cat: "3. Planchers & circulation intérieure", ref: "PTB-300", name: "Plancher à trappe bois 3,00 m", unit: "U", weight: 22.5 },
+        { cat: "3. Planchers & circulation intérieure", ref: "ECH-200", name: "Échelle alu 2,00 m", unit: "U", weight: 6.0 },
+
+        { cat: "4. Protections collectives & plinthes", ref: "MDS-300", name: "Garde-corps MDS / Securit'up 3,00 m", unit: "U", weight: 14.5 },
+        { cat: "4. Protections collectives & plinthes", ref: "LIS-300", name: "Lisse 3,00 m", unit: "U", weight: 4.3 },
+        { cat: "4. Protections collectives & plinthes", ref: "GCL-080", name: "Garde-corps latéral 0,80 m", unit: "U", weight: 4.5 },
+        { cat: "4. Protections collectives & plinthes", ref: "LIS-080", name: "Lisse latérale 0,80 m", unit: "U", weight: 1.6 },
+        { cat: "4. Protections collectives & plinthes", ref: "PL-300", name: "Plinthe 3,00 m", unit: "U", weight: 6.5 },
+        { cat: "4. Protections collectives & plinthes", ref: "PLE-073", name: "Plinthe latérale 0,73 m", unit: "U", weight: 2.2 },
+
+        { cat: "5. Contreventement, amarrages & accessoires", ref: "DIA-300", name: "Diagonale 3,00 m", unit: "U", weight: 6.8 },
+        { cat: "5. Contreventement, amarrages & accessoires", ref: "ETP-DIA", name: "Étrier diagonale", unit: "U", weight: 0.8 },
+        { cat: "5. Contreventement, amarrages & accessoires", ref: "KIT-AMAR", name: "Kit amarrage", unit: "kit", weight: 3.5 },
+        { cat: "5. Contreventement, amarrages & accessoires", ref: "CO-048", name: "Collier orthogonal", unit: "U", weight: 1.1 },
+        { cat: "5. Contreventement, amarrages & accessoires", ref: "RCM12", name: "Clavette imperdable", unit: "U", weight: 0.15 },
+
+        { cat: "6. Outillage de montage professionnel", ref: "OUT-KIT", name: "Kit outillage", detail: "marteau, clé 22, corde, poulie, potence, niveau, laser, perfo", unit: "Kit", weight: 23.1 }
+      ];
+
+      let currentTabName = "prix";
+      const loadedItems = {};
+
+      function roundup(val, digits = 0) {
+        const factor = Math.pow(10, digits);
+        return Math.ceil((val - 1e-12) * factor) / factor;
+      }
+
+      function fmtMoney(val) {
+        return Number(val || 0).toLocaleString("fr-FR", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + " €";
+      }
+
+      function fmtNum(val, decimals = 0) {
+        return Number(val || 0).toLocaleString("fr-FR", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function getSharedLongueur() {
+        const el = document.getElementById("p-longueur");
+        return Math.max(0, parseFloat(el && el.value) || 0);
+      }
+
+      function getSharedHauteur() {
+        const el = document.getElementById("p-hauteur");
+        return Math.max(0, parseFloat(el && el.value) || 0);
+      }
+
+      function computeHauteurTravail(hSouh) {
+        if (hSouh <= 0) return 0;
+        const nbNiveaux = roundup(hSouh / 2, 0);
+        const hPair = roundup(hSouh, 0) % 2 === 0;
+        const hDernierPlancher = hPair ? nbNiveaux * 2 : nbNiveaux * 2 - 1;
+        return hDernierPlancher > 0 ? hDernierPlancher + 2 : 0;
+      }
+
+      function isToutAccesActive() {
+        const mConfig = document.getElementById("m-config");
+        return mConfig ? mConfig.value === "Tout accès" : false;
+      }
+
+      function setConfigFromToutAcces(toutAcces) {
+        const mConfig = document.getElementById("m-config");
+        if (mConfig) {
+          mConfig.value = toutAcces ? "Tout accès" : "Échafaudage couverture";
+        }
+        if (CONSTRAINTS[5]) {
+          CONSTRAINTS[5].active = Boolean(toutAcces);
+        }
+      }
+
+      function getTabThumbStep() {
+        const tabsEl = document.querySelector(".bottom-pill-nav.tabs") || document.querySelector(".tabs");
+        const matBtn = document.getElementById("btn-tab-materiel");
+        const prixBtn = document.getElementById("btn-tab-prix");
+        if (matBtn && prixBtn && matBtn.offsetLeft > prixBtn.offsetLeft) {
+          return matBtn.offsetLeft - prixBtn.offsetLeft;
+        }
+        if (tabsEl) {
+          const innerW = Math.max(0, tabsEl.clientWidth - 10);
+          return innerW / 2 + 2;
+        }
+        return 0;
+      }
+
+      function setTabThumbProgress(progress, animate, isSwiping) {
+        const thumb = document.getElementById("tab-active-thumb");
+        const nav = document.querySelector(".bottom-pill-nav");
+        const clamped = Math.max(0, Math.min(1, progress));
+        if (nav) {
+          nav.style.setProperty("--pill-progress", clamped.toFixed(4));
+          if (isSwiping) {
+            nav.classList.add("swiping");
+          } else if (!animate) {
+            nav.classList.remove("swiping");
+          }
+        }
+        if (!thumb) return;
+        const step = getTabThumbStep();
+        thumb.style.transition = animate ? "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)" : "none";
+        thumb.style.transform = `translate3d(${clamped * step}px, 0px, 0px)`;
+      }
+
+      function syncTabThumb(tabName, animate) {
+        const nav = document.querySelector(".bottom-pill-nav");
+        if (nav && !animate) {
+          nav.classList.remove("swiping");
+        }
+        setTabThumbProgress(tabName === "materiel" ? 1 : 0, animate !== false, false);
+      }
+
+      function switchTab(tabName, options) {
+        const skipAnim = Boolean(options && options.skipAnim);
+        const preserveScroll = Boolean(options && options.preserveScroll);
+        const prixBtn = document.getElementById("btn-tab-prix");
+        const matBtn = document.getElementById("btn-tab-materiel");
+        const prixPanel = document.getElementById("tab-prix");
+        const matPanel = document.getElementById("tab-materiel");
+        if (!prixBtn || !matBtn || !prixPanel || !matPanel) return;
+
+        const targetTab = tabName === "materiel" ? "materiel" : "prix";
+        const activePanel = targetTab === "materiel" ? matPanel : prixPanel;
+        const inactivePanel = targetTab === "materiel" ? prixPanel : matPanel;
+
+        const isMovingForward = currentTabName === "prix" && targetTab === "materiel";
+        const isMovingBackward = currentTabName === "materiel" && targetTab === "prix";
+        const animClass = isMovingBackward ? "tab-animating-left" : "tab-animating-right";
+
+        prixBtn.classList.toggle("active", targetTab === "prix");
+        matBtn.classList.toggle("active", targetTab === "materiel");
+        prixBtn.setAttribute("aria-selected", targetTab === "prix" ? "true" : "false");
+        matBtn.setAttribute("aria-selected", targetTab === "materiel" ? "true" : "false");
+        document.body.classList.toggle("tab-materiel-active", targetTab === "materiel");
+
+        inactivePanel.classList.remove("active", "tab-animating-left", "tab-animating-right");
+        inactivePanel.style.display = "none";
+
+        activePanel.classList.remove("tab-animating-left", "tab-animating-right");
+        activePanel.classList.add("active");
+        activePanel.style.display = "block";
+
+        const prevTab = currentTabName;
+        currentTabName = targetTab;
+        syncTabThumb(targetTab, !skipAnim);
+
+        if (!skipAnim && prevTab !== targetTab && typeof window.__runClickTabSlide === "function") {
+          window.__runClickTabSlide(prevTab, targetTab, !preserveScroll);
+        } else {
+          if (!skipAnim && (isMovingForward || isMovingBackward)) {
+            void activePanel.offsetWidth;
+            activePanel.classList.add(animClass);
+            activePanel.onanimationend = function () {
+              activePanel.classList.remove("tab-animating-left", "tab-animating-right");
+              activePanel.onanimationend = null;
+            };
+          }
+          if (!preserveScroll) {
+            try {
+              window.scrollTo(0, 0);
+            } catch (e) {}
+          }
+        }
+      }
+
+      function setDrawerOpen(open) {
+        const drawer = document.getElementById("drawer-menu");
+        const backdrop = document.getElementById("drawer-backdrop");
+        const btn = document.getElementById("btn-menu-toggle");
+        if (!drawer || !backdrop || !btn) return;
+        drawer.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+        btn.classList.toggle("active", open);
+        document.body.classList.toggle("drawer-is-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+
+      function toggleConstraint(index) {
+        if (!CONSTRAINTS[index]) return;
+        if (index === 5) {
+          setConfigFromToutAcces(!CONSTRAINTS[5].active);
+          recalculateAll();
+        } else {
+          CONSTRAINTS[index].active = !CONSTRAINTS[index].active;
+          renderConstraints();
+          updatePrix();
+        }
+      }
+
+      function renderConstraints() {
+        const container = document.getElementById("p-constraints-list");
+        if (!container) return;
+        container.innerHTML = "";
+
+        CONSTRAINTS.forEach((c, idx) => {
+          const row = document.createElement("div");
+          row.className = "constraint-row" + (c.active ? " active" : "");
+
+          const info = document.createElement("div");
+          info.className = "constraint-info";
+          info.innerHTML = `<div class="constraint-name">${c.name}</div><div class="constraint-desc">${c.desc}</div>`;
+
+          const right = document.createElement("div");
+          right.className = "constraint-right";
+
+          const pill = document.createElement("span");
+          pill.className = "rate-pill" + (c.active ? " active" : "");
+          pill.textContent = `+${Math.round(c.rate * 100)} %`;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "toggle-btn" + (c.active ? " active" : "");
+          btn.textContent = c.active ? "Oui" : "Non";
+          btn.addEventListener("click", function () {
+            toggleConstraint(idx);
+          });
+
+          right.appendChild(pill);
+          right.appendChild(btn);
+          row.appendChild(info);
+          row.appendChild(right);
+          container.appendChild(row);
+        });
+      }
+
+      function render2DSchema(nbTravees, nbNiveaux, lReelle, hSouh, nbAcces = 1, isCadres = false) {
+        const svg = document.getElementById("schema-2d-svg");
+        const meta = document.getElementById("schema-2d-meta");
+        const scaleNote = document.getElementById("schema-2d-scale-note");
+        if (!svg) return;
+
+        const safeTrav = Math.max(0, Math.floor(nbTravees || 0));
+        const safeNiv = Math.max(0, Math.floor(nbNiveaux || 0));
+        const safeH = Math.max(0, parseFloat(hSouh) || 0);
+        const hPair = safeH > 0 && roundup(safeH, 0) % 2 === 0;
+        const hDernierPlancher = safeH <= 0 ? 0 : (hPair ? safeNiv * 2 : safeNiv * 2 - 1);
+        const isFirstLevel1m = safeNiv > 0 && (hDernierPlancher % 2 !== 0);
+
+        if (meta) {
+          meta.innerHTML =
+            `<span class="schema-2d-badge">${safeTrav} travée(s) × ${safeNiv} niveau(x)</span>` +
+            `<span class="schema-2d-badge neutral">${fmtNum(lReelle, 0)} m • Dernier plateau ${fmtNum(hDernierPlancher, 0)} m</span>`;
+        }
+        if (scaleNote) {
+          scaleNote.textContent = isFirstLevel1m
+            ? "1 travée = 3,00 m • 1er niveau = 1,00 m"
+            : "1 travée = 3,00 m • 1 niveau = 2,00 m";
+        }
+
+        const W = 640;
+        const H = 220;
+        const padLeft = 44;
+        const padRight = 24;
+        const padTop = 24;
+        const padBottom = 34;
+        const plotW = W - padLeft - padRight;
+        const plotH = H - padTop - padBottom;
+        const groundY = H - padBottom;
+
+        if (safeTrav <= 0 || safeNiv <= 0) {
+          svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+          svg.innerHTML =
+            `<line x1="${padLeft}" y1="${groundY}" x2="${W - padRight}" y2="${groundY}" stroke="#94a3b8" stroke-width="2" />` +
+            `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">Saisissez une longueur et une hauteur pour afficher l'aperçu</text>`;
+          return;
+        }
+
+        const displayTrav = Math.min(safeTrav, 24);
+        const displayNiv = Math.min(safeNiv, 12);
+        const hasMoreTrav = safeTrav > displayTrav;
+        const hasMoreNiv = safeNiv > displayNiv;
+
+        const displayUnits = isFirstLevel1m ? (displayNiv - 0.5) : displayNiv;
+        const levelH = Math.min(plotH / (displayUnits + 0.5), 42);
+        const maxBayW = Math.max(72, Math.min(130, levelH * 2.4));
+        const bayW = Math.min(plotW / displayTrav, maxBayW);
+        const guardTopH = levelH * 0.5;
+        const totalW = bayW * displayTrav;
+        const totalH = levelH * displayUnits + guardTopH;
+        const startX = padLeft + (plotW - totalW) / 2;
+        const topY = groundY - totalH;
+
+        const getLevelY = (n) => {
+          if (n <= 0) return groundY;
+          const units = isFirstLevel1m ? (n - 0.5) : n;
+          return groundY - units * levelH;
+        };
+
+        const parts = [];
+        parts.push(`<line x1="${padLeft - 10}" y1="${groundY}" x2="${W - padRight + 10}" y2="${groundY}" stroke="#334155" stroke-width="2.5" />`);
+        for (let gx = padLeft - 6; gx <= W - padRight + 6; gx += 12) {
+          parts.push(`<line x1="${gx}" y1="${groundY}" x2="${gx - 5}" y2="${groundY + 6}" stroke="#94a3b8" stroke-width="1.2" />`);
+        }
+
+        for (let n = 1; n <= displayNiv; n++) {
+          const y = getLevelY(n);
+          parts.push(`<line x1="${startX}" y1="${y}" x2="${startX + totalW}" y2="${y}" stroke="#ea580c" stroke-width="2.4" />`);
+          const labelN = hasMoreNiv && n === displayNiv ? `N${safeNiv}` : `N${n}`;
+          parts.push(`<text x="${startX - 8}" y="${y + 4}" text-anchor="end" fill="#475569" font-size="10.5" font-weight="700">${labelN}</text>`);
+        }
+
+        for (let t = 0; t <= displayTrav; t++) {
+          const x = startX + t * bayW;
+          parts.push(`<line x1="${x}" y1="${groundY}" x2="${x}" y2="${topY}" stroke="#0f172a" stroke-width="2" />`);
+          parts.push(`<rect x="${x - 3.5}" y="${groundY - 3}" width="7" height="3" fill="#0f172a" />`);
+        }
+
+        const safeAcces = Math.max(0, Math.floor(nbAcces || 0));
+        const activeAccesBaySet = new Set();
+        if (safeTrav > 0 && safeAcces > 0) {
+          const countToPlace = Math.min(safeTrav, safeAcces);
+          if (countToPlace === 1) {
+            activeAccesBaySet.add(0);
+          } else {
+            for (let k = 0; k < countToPlace; k++) {
+              const bayIdx = Math.round((k * (safeTrav - 1)) / (countToPlace - 1));
+              activeAccesBaySet.add(Math.max(0, Math.min(safeTrav - 1, bayIdx)));
+            }
+          }
+        }
+        const nbDiagTrav = Math.max(1, Math.min(safeTrav, roundup(safeTrav / 4, 0)));
+        const startDiagFromZero = Boolean(isCadres && hPair);
+        const nbDiagPasses = startDiagFromZero ? safeNiv : Math.max(0, safeNiv - 1);
+
+        const diagBayIndices = new Map();
+        if (nbDiagPasses > 0 && nbDiagTrav > 0) {
+          for (let i = 1; i <= nbDiagTrav; i++) {
+            const rawPos = (i - 0.5) * (safeTrav / nbDiagTrav);
+            const rounded1Based = Math.floor(rawPos + 1e-12 + 0.5);
+            const clamped1Based = Math.max(1, Math.min(safeTrav, rounded1Based));
+            const zeroBasedBay = clamped1Based - 1;
+            if (!diagBayIndices.has(zeroBasedBay)) {
+              diagBayIndices.set(zeroBasedBay, diagBayIndices.size);
+            }
+          }
+        }
+
+        const startDiagNiv = startDiagFromZero ? 1 : 2;
+        const maxDispPasses = startDiagFromZero ? displayNiv : Math.max(0, displayNiv - 1);
+        const dispDiagPasses = Math.min(nbDiagPasses, maxDispPasses);
+        const endDiagNiv = startDiagNiv + dispDiagPasses - 1;
+
+        for (let t = 0; t < displayTrav; t++) {
+          if (!diagBayIndices.has(t)) continue;
+          const diagOrder = diagBayIndices.get(t);
+          const x1 = startX + t * bayW;
+          const x2 = x1 + bayW;
+
+          for (let n = startDiagNiv; n <= endDiagNiv; n++) {
+            const yBot = getLevelY(n - 1);
+            const yTop = getLevelY(n);
+            const stepIdx = n - startDiagNiv;
+            const invertDir = (stepIdx + diagOrder) % 2 === 1;
+            const diagStartX = invertDir ? x2 : x1;
+            const diagEndX = invertDir ? x1 : x2;
+            parts.push(
+              `<line x1="${diagStartX}" y1="${yBot}" x2="${diagEndX}" y2="${yTop}" stroke="#0284c7" stroke-width="1.6" stroke-dasharray="4,2" opacity="0.9" />`
+            );
+          }
+        }
+
+        const nbAccesNiv = Math.max(0, safeNiv - 1);
+        for (let t = 0; t < displayTrav; t++) {
+          if (!activeAccesBaySet.has(t) || nbAccesNiv <= 0) continue;
+
+          const x1 = startX + t * bayW;
+          const x2 = x1 + bayW;
+          const padBay = Math.min(6, bayW * 0.16);
+          const ax1 = x1 + padBay;
+          const ax2 = x2 - padBay;
+
+          const startDispNiv = Math.max(2, displayNiv - nbAccesNiv + 1);
+          for (let n = startDispNiv; n <= displayNiv; n++) {
+            const yBot = getLevelY(n - 1);
+            const yTop = getLevelY(n);
+
+            const hatchW = Math.max(5, Math.min(18, (ax2 - ax1) * 0.24));
+            const hatchAtRight = (n % 2 === 0);
+            const hatchX = hatchAtRight ? (ax2 - hatchW) : ax1;
+            const hatchOuterX = hatchAtRight ? ax2 : ax1;
+            const hatchInnerX = hatchAtRight ? (ax2 - hatchW) : (ax1 + hatchW);
+
+            parts.push(`<rect x="${hatchX}" y="${yTop - 3}" width="${hatchW}" height="4" rx="1" fill="#16a34a" />`);
+            parts.push(`<line x1="${hatchInnerX}" y1="${yBot - 1}" x2="${hatchOuterX}" y2="${yTop + 1}" stroke="#16a34a" stroke-width="1.5" />`);
+          }
+        }
+
+        for (let t = 0; t < displayTrav; t++) {
+          const x1 = startX + t * bayW;
+          const x2 = x1 + bayW;
+          const midX = (x1 + x2) / 2;
+          const textT = hasMoreTrav && t === displayTrav - 1 ? `…T${safeTrav}` : `T${t + 1}`;
+          if (bayW >= 18) {
+            parts.push(`<text x="${midX}" y="${groundY + 18}" text-anchor="middle" fill="#334155" font-size="10" font-weight="700">${textT}</text>`);
+          }
+        }
+
+        if (hasMoreTrav || hasMoreNiv) {
+          parts.push(
+            `<text x="${W - padRight}" y="${padTop - 6}" text-anchor="end" fill="#ea580c" font-size="10.5" font-weight="700">Aperçu tronqué (${safeTrav}T × ${safeNiv}N)</text>`
+          );
+        }
+
+        const nextSvgHtml = parts.join("");
+        if (svg.dataset.lastSvg !== nextSvgHtml) {
+          svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+          svg.innerHTML = nextSvgHtml;
+          svg.dataset.lastSvg = nextSvgHtml;
+        }
+      }
+
+      function updateSyncBanner() {
+        const lVal = getSharedLongueur();
+        const hVal = getSharedHauteur();
+        const nbTravees = lVal > 0 ? roundup(lVal / 3, 0) : 0;
+        const lReelle = nbTravees * 3;
+        const hTravail = computeHauteurTravail(hVal);
+        const surfShared = lVal * hTravail;
+        const banner = document.getElementById("sync-status-text");
+        if (banner) {
+          banner.innerHTML =
+            `<span class="dims-summary-metric"><span class="metric-k">Longueur</span><span class="metric-v">${fmtNum(lReelle, 0)} m</span></span>` +
+            `<span class="dims-summary-metric"><span class="metric-k">Plancher</span><span class="metric-v">${fmtNum(hVal, 1)} m</span></span>` +
+            `<span class="dims-summary-metric is-surface"><span class="metric-k">Surface</span><span class="metric-v">${fmtNum(surfShared, 2)} m²</span></span>`;
+        }
+
+        const ddLong = document.getElementById("dd-card-long");
+        const ddTravees = document.getElementById("dd-card-travees");
+        const ddHaut = document.getElementById("dd-card-haut");
+        const ddTravail = document.getElementById("dd-card-travail");
+        const ddSurf = document.getElementById("dd-card-surface");
+        const ddPortee = document.getElementById("dd-card-portee");
+
+        if (ddLong) ddLong.textContent = fmtNum(lReelle, 0) + " m";
+        if (ddTravees) ddTravees.textContent = `${nbTravees} travée${nbTravees > 1 ? "s" : ""} (3 m)`;
+        if (ddHaut) ddHaut.textContent = fmtNum(hVal, 1) + " m";
+        if (ddTravail) ddTravail.textContent = "Travail " + fmtNum(hTravail, 1) + " m";
+        if (ddSurf) ddSurf.textContent = fmtNum(surfShared, 2) + " m²";
+        if (ddPortee) ddPortee.textContent = `Portée ${fmtNum(lVal, 0)} m × Élev. ${fmtNum(hTravail, 1)} m`;
+
+        const nbNiv2D = hVal > 0 ? roundup(hVal / 2, 0) : 0;
+        const mAccesEl = document.getElementById("m-acces");
+        const mStructEl = document.getElementById("m-structure");
+        const nbAcces2D = Math.max(0, Math.floor(parseFloat(mAccesEl && mAccesEl.value) || 0));
+        const isCadres2D = Boolean(mStructEl && mStructEl.value === "Cadres en H");
+        render2DSchema(nbTravees, nbNiv2D, lReelle, hVal, nbAcces2D, isCadres2D);
+      }
+
+      function updatePrix() {
+        const longueur = getSharedLongueur();
+        const hauteur = getSharedHauteur();
+        const duree = Math.max(0, parseFloat(document.getElementById("p-duree").value) || 0);
+        const distance = Math.max(0, parseFloat(document.getElementById("p-distance").value) || 0);
+
+        const tarifMontage = Math.max(0, parseFloat(document.getElementById("t-montage").value) || 0);
+        const forfaitLoc = Math.max(0, parseFloat(document.getElementById("t-forfait-loc").value) || 0);
+        const semSupp = Math.max(0, parseFloat(document.getElementById("t-sem-supp").value) || 0);
+        const trpForfait = Math.max(0, parseFloat(document.getElementById("t-trp-forfait").value) || 0);
+        const trpSeuil = Math.max(0, parseFloat(document.getElementById("t-trp-seuil").value) || 0);
+        const trpKm = Math.max(0, parseFloat(document.getElementById("t-trp-km").value) || 0);
+        const capCamion = Math.max(1, parseFloat(document.getElementById("t-cap-camion").value) || 120);
+
+        const hTravail = computeHauteurTravail(hauteur);
+        const surface = longueur * hTravail;
+
+        let nbActives = 0;
+        let tauxCumul = 0;
+        const activesNames = [];
+        CONSTRAINTS.forEach((c) => {
+          if (c.active) {
+            nbActives += 1;
+            tauxCumul += c.rate;
+            activesNames.push(`${c.ref} (+${Math.round(c.rate * 100)}%)`);
+          }
+        });
+
+        const montageBase = surface * tarifMontage;
+        const majorationMontant = montageBase * tauxCumul;
+
+        const semSupCount = Math.max(0, duree - 4);
+        const tarifLocM2 = forfaitLoc + semSupCount * semSupp;
+        const locationMontant = surface * tarifLocM2;
+
+        const nbCamions = surface > 0 ? Math.max(1, roundup(surface / capCamion, 0)) : 0;
+        const kmSupp = Math.max(0, distance - trpSeuil);
+        const tarifParCamion = trpForfait + kmSupp * trpKm;
+        const transportMontant = nbCamions * tarifParCamion;
+
+        const totalNet = montageBase + majorationMontant + locationMontant + transportMontant;
+        const coutMoyenM2 = surface > 0 ? totalNet / surface : 0;
+
+        document.getElementById("prix-kpi-total").textContent = fmtMoney(totalNet);
+        document.getElementById("prix-kpi-moyen").textContent =
+          fmtMoney(coutMoyenM2) + " / m²";
+
+        const badge = document.getElementById("p-cumul-badge");
+        badge.textContent = `${nbActives} contrainte(s) • +${Math.round(tauxCumul * 100)} %`;
+        badge.className = tauxCumul > 0 ? "rate-pill active" : "rate-pill";
+
+        document.getElementById("p-devis-tbody").innerHTML = `
+          <tr>
+            <td><strong>Montage et démontage de base</strong></td>
+            <td class="num">${fmtNum(surface, 2)} m²</td>
+            <td class="num">${fmtMoney(tarifMontage)}</td>
+            <td class="num"><strong>${fmtMoney(montageBase)}</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Majorations contraintes de chantier</strong>${activesNames.length ? `<br><span class="hint">${activesNames.join(", ")}</span>` : ""}</td>
+            <td class="num">${fmtMoney(montageBase)}</td>
+            <td class="num">+${Math.round(tauxCumul * 100)} %</td>
+            <td class="num"><strong>${fmtMoney(majorationMontant)}</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Location du matériel</strong><br><span class="hint">Forfait ≤ 4 sem. + sem. supp.</span></td>
+            <td class="num">${fmtNum(surface, 2)} m²</td>
+            <td class="num">${fmtMoney(tarifLocM2)}</td>
+            <td class="num"><strong>${fmtMoney(locationMontant)}</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Transport, livraison et repli</strong></td>
+            <td class="num">${nbCamions} ${nbCamions > 1 ? "camions" : "camion"}</td>
+            <td class="num">${fmtMoney(tarifParCamion)}</td>
+            <td class="num"><strong>${fmtMoney(transportMontant)}</strong></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="3">TOTAL NET À PAYER (Art. 293 B CGI)</td>
+            <td class="num">${fmtMoney(totalNet)}</td>
+          </tr>
+        `;
+
+        const trpInfo =
+          surface <= 0
+            ? "Aucun transport requis (surface = 0 m²)."
+            : `${nbCamions} ${nbCamions > 1 ? "camions" : "camion"} (tranches de ${fmtNum(capCamion, 0)} m²) • ` +
+              (kmSupp > 0
+                ? `Forfait ${fmtMoney(trpForfait)} + ${fmtNum(kmSupp, 0)} km supp. × ${fmtMoney(trpKm)}/km`
+                : `Forfait fixe ≤ ${fmtNum(trpSeuil, 0)} km (${fmtMoney(trpForfait)} / camion)`);
+
+        const locDetail =
+          semSupCount > 0
+            ? `Forfait ≤ 4 sem. (${fmtMoney(forfaitLoc)}/m²) + ${fmtNum(semSupCount, 0)} sem. supp. × ${fmtMoney(semSupp)}/m² = ${fmtMoney(tarifLocM2)}/m²`
+            : `Forfait ≤ 4 sem. (${fmtMoney(tarifLocM2)}/m²), aucune semaine supplémentaire au-delà de 4 semaines`;
+
+        const majDetail =
+          nbActives > 0
+            ? `${nbActives} contrainte(s) active(s) (${activesNames.join(", ")}) • Cumul : +${Math.round(tauxCumul * 100)} % sur le montage/démontage de base (${fmtMoney(majorationMontant)})`
+            : "Aucune contrainte active (+0 % de majoration)";
+
+        const surfDetail =
+          `Longueur façade ${fmtNum(longueur, 1)} m × Hauteur de travail ${fmtNum(hTravail, 1)} m = ${fmtNum(surface, 2)} m² (coût moyen : ${fmtMoney(coutMoyenM2)} / m²)`;
+
+        document.getElementById("p-devis-info-list").innerHTML = `
+          <li><strong>Détail transport :</strong> ${trpInfo}</li>
+          <li><strong>Détail location :</strong> ${locDetail}</li>
+          <li><strong>Détail contraintes :</strong> ${majDetail}</li>
+          <li><strong>Surface &amp; ratio :</strong> ${surfDetail}</li>
+          <li><strong>Conditions :</strong> 30% d'accompte • TVA non applicable, art. 293 B du CGI • Validité 30 jours • Normes NF EN 12810 / EN 12811</li>
+        `;
+      }
+
+      function updateMateriel() {
+        const lSouh = getSharedLongueur();
+        const hSouh = getSharedHauteur();
+        const nbAcces = Math.max(0, Math.floor(parseFloat(document.getElementById("m-acces").value) || 0));
+        const config = document.getElementById("m-config").value;
+        const struct = document.getElementById("m-structure").value;
+        const garde = document.getElementById("m-garde").value;
+        const ext = document.getElementById("m-ext").value;
+        const hab = document.getElementById("m-habillage").value;
+
+        const nbTravees = lSouh > 0 ? roundup(lSouh / 3, 0) : 0;
+        const lReelle = nbTravees * 3;
+        const nbFiles = nbTravees > 0 ? nbTravees + 1 : 0;
+        const nbNiveaux = hSouh > 0 ? roundup(hSouh / 2, 0) : 0;
+        const hPair = hSouh > 0 && roundup(hSouh, 0) % 2 === 0;
+        const hDernierPlancher = hSouh <= 0 ? 0 : (hPair ? nbNiveaux * 2 : nbNiveaux * 2 - 1);
+        const hTravail = hDernierPlancher > 0 ? hDernierPlancher + 2 : 0;
+        const surface = lReelle * hTravail;
+
+        const isCouv = config === "Échafaudage couverture";
+        const isPoteaux = struct === "Poteaux + moises";
+        const isCadres = struct === "Cadres en H";
+        const isMds = garde.includes("MDS");
+        const isGcl = ext.includes("Garde-corps");
+        const is12m2 = hab.includes("12");
+
+        const deducCouv = isCouv && nbNiveaux > 0 ? Math.max(0, nbFiles - 2) : 0;
+        const minTrAcces = Math.min(nbTravees, nbAcces);
+        const maxNivMoins1 = Math.max(0, nbNiveaux - 1);
+
+        const q = {};
+        q["RCM23/24"] = nbFiles > 0 ? 2 * nbFiles : 0;
+        q["CAL-50"] = nbFiles > 0 ? 2 * nbFiles : 0;
+        q["R1-120"] = isCadres && hPair ? nbFiles : 0;
+
+        q["R3-200"] = isCadres ? nbFiles * nbNiveaux - deducCouv : 0;
+        q["CAS-200"] = isCadres ? deducCouv : 0;
+        q["POT-200"] = isPoteaux ? 2 * nbFiles * nbNiveaux - deducCouv : 0;
+        q["MOI-080"] = isPoteaux ? nbFiles * nbNiveaux + (hPair ? nbFiles : 0) : 0;
+        q["LON-300"] = nbNiveaux > 0 ? nbTravees * (nbNiveaux + 2) : 0;
+        q["POT-100"] = isPoteaux ? (hPair ? 2 * nbFiles : 0) + deducCouv : 0;
+
+        if (isCouv) {
+          if (nbNiveaux <= 0) q["RCE300"] = 0;
+          else if (nbNiveaux === 1) q["RCE300"] = 2 * nbTravees;
+          else q["RCE300"] = (nbTravees - minTrAcces) * (nbNiveaux + 1) + 2 * minTrAcces;
+        } else {
+          q["RCE300"] = Math.max(0, 2 * nbTravees * nbNiveaux - 2 * minTrAcces * maxNivMoins1);
+        }
+
+        q["PTB-300"] = minTrAcces * maxNivMoins1;
+        q["ECH-200"] = minTrAcces * maxNivMoins1;
+
+        q["MDS-300"] = isMds
+          ? (isCouv ? (nbNiveaux > 0 ? nbTravees + minTrAcces * maxNivMoins1 : 0) : nbTravees * nbNiveaux)
+          : 0;
+
+        if (isCouv) {
+          const part1 = !isMds && nbNiveaux > 0 ? 2 * (nbTravees + minTrAcces * maxNivMoins1) : 0;
+          const part2 = Math.max(0, nbTravees - minTrAcces) * maxNivMoins1;
+          q["LIS-300"] = part1 + part2;
+        } else {
+          q["LIS-300"] = !isMds ? 2 * nbTravees * nbNiveaux : 0;
+        }
+
+        q["GCL-080"] = isGcl ? (isCouv ? (nbNiveaux > 0 ? 2 : 0) : 2 * nbNiveaux) : 0;
+        q["LIS-080"] = !isGcl ? (isCouv ? (nbNiveaux > 0 ? 4 : 0) : 4 * nbNiveaux) : 0;
+
+        if (isCouv) {
+          q["PL-300"] = nbNiveaux > 0 ? nbTravees : 0;
+          q["PLE-073"] = nbNiveaux > 0 ? 2 : 0;
+        } else {
+          q["PL-300"] = nbTravees * nbNiveaux;
+          q["PLE-073"] = 2 * nbNiveaux;
+        }
+
+        const nbDiagTrav = (nbTravees > 0 && nbNiveaux > 0) ? Math.max(1, roundup(nbTravees / 4, 0)) : 0;
+        const nbDiagPasses = (nbTravees <= 0 || nbNiveaux <= 0)
+          ? 0
+          : (isCadres && hPair ? nbNiveaux : maxNivMoins1);
+        q["DIA-300"] = nbDiagTrav * nbDiagPasses;
+        q["ETP-DIA"] = (isPoteaux && maxNivMoins1 > 0) ? nbDiagTrav : 0;
+        q["KIT-AMAR"] = surface <= 0 ? 0 : Math.max(2, roundup(surface / (is12m2 ? 12 : 24), 0));
+        q["CO-048"] = 2 * q["KIT-AMAR"];
+        q["RCM12"] =
+          2 * q["R1-120"] +
+          2 * q["R3-200"] +
+          2 * q["CAS-200"] +
+          q["POT-200"] +
+          q["POT-100"];
+        q["OUT-KIT"] = nbTravees > 0 ? 1 : 0;
+
+        let totalPieces = 0;
+        let totalKg = 0;
+        let visibleLines = 0;
+        let checkedLines = 0;
+        let loadedPieces = 0;
+        let loadedKg = 0;
+
+        R200_ITEMS.forEach((item) => {
+          const qty = q[item.ref] || 0;
+          totalPieces += qty;
+          totalKg += qty * item.weight;
+          if (qty > 0) {
+            visibleLines += 1;
+            if (loadedItems[item.ref]) {
+              checkedLines += 1;
+              loadedPieces += qty;
+              loadedKg += qty * item.weight;
+            }
+          }
+        });
+
+        document.getElementById("m-kpi-poids").textContent = fmtNum(Math.round(totalKg), 0) + " kg";
+        document.getElementById("m-total-pieces-badge").textContent = `${fmtNum(totalPieces, 0)} pièces`;
+
+        const progBadge = document.getElementById("m-loaded-progress-badge");
+        if (progBadge) {
+          progBadge.textContent = `${checkedLines} / ${visibleLines} chargé(s)`;
+        }
+        const isAllLoaded = visibleLines > 0 && checkedLines >= visibleLines;
+        const floatBubble = document.getElementById("m-floating-loaded-bubble");
+        if (floatBubble) {
+          floatBubble.classList.toggle("complete", isAllLoaded);
+        }
+        const floatCount = document.getElementById("m-floating-loaded-count");
+        if (floatCount) {
+          floatCount.textContent = `${checkedLines} / ${visibleLines}`;
+        }
+        const weightSummary = document.getElementById("m-loaded-weight-summary");
+        if (weightSummary) {
+          weightSummary.textContent = `Chargé : ${fmtNum(loadedKg, 1)} kg / ${fmtNum(totalKg, 1)} kg (${fmtNum(loadedPieces, 0)} / ${fmtNum(totalPieces, 0)} pièces)`;
+        }
+
+        const tbody = document.getElementById("m-nomenclature-tbody");
+        tbody.innerHTML = "";
+        let currentCat = "";
+
+        R200_ITEMS.forEach((item) => {
+          const qty = q[item.ref] || 0;
+          if (qty <= 0) return;
+
+          if (item.cat !== currentCat) {
+            currentCat = item.cat;
+            const catTr = document.createElement("tr");
+            catTr.className = "cat-row";
+            catTr.innerHTML = `<td colspan="4">${currentCat}</td>`;
+            tbody.appendChild(catTr);
+          }
+
+          const isLoaded = Boolean(loadedItems[item.ref]);
+          const tr = document.createElement("tr");
+          tr.className = isLoaded ? "loaded-row" : "";
+
+          const checkTd = document.createElement("td");
+          checkTd.className = "check-col";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mat-check-btn" + (isLoaded ? " checked" : "");
+          btn.setAttribute("aria-pressed", isLoaded ? "true" : "false");
+          btn.setAttribute("aria-label", `${item.ref} chargé`);
+          btn.textContent = "✓";
+          btn.addEventListener("click", function () {
+            loadedItems[item.ref] = !loadedItems[item.ref];
+            updateMateriel();
+          });
+          checkTd.appendChild(btn);
+
+          const refTd = document.createElement("td");
+          refTd.innerHTML = `<strong class="${isLoaded ? "loaded-strike" : ""}">${item.ref}</strong>`;
+
+          const nameTd = document.createElement("td");
+          nameTd.innerHTML =
+            `<span class="${isLoaded ? "loaded-strike" : ""}">${item.name}</span>` +
+            (isLoaded ? `<span class="loaded-badge">Chargé</span>` : "") +
+            (item.detail ? `<br><span class="hint" style="color:var(--ink); opacity:0.82;">${item.detail}</span>` : "") +
+            `<br><span class="unit-weight-subtle">${fmtNum(item.weight, 2)} kg / ${item.unit}</span>`;
+
+          const unitShort = String(item.unit || "U").toUpperCase() === "KIT" ? "KIT" : "U";
+          const qtePoidsTd = document.createElement("td");
+          qtePoidsTd.className = "num qte-poids-cell";
+          qtePoidsTd.innerHTML = `<span class="qte-poids-stack"><span class="qty-emphasis">${fmtNum(qty, 0)} ${unitShort}</span><span class="weight-muted">${fmtNum(qty * item.weight, 1)} kg</span></span>`;
+
+          tr.appendChild(checkTd);
+          tr.appendChild(refTd);
+          tr.appendChild(nameTd);
+          tr.appendChild(qtePoidsTd);
+          tbody.appendChild(tr);
+        });
+
+
+      }
+
+      function recalculateAll() {
+        renderConstraints();
+        updateSyncBanner();
+        updatePrix();
+        updateMateriel();
+      }
+
+      function resetAllParameters() {
+        document.getElementById("p-duree").value = "1";
+        document.getElementById("p-distance").value = "20";
+        document.getElementById("t-montage").value = "20";
+        document.getElementById("t-forfait-loc").value = "0";
+        document.getElementById("t-sem-supp").value = "2.5";
+        document.getElementById("t-trp-forfait").value = "200";
+        document.getElementById("t-trp-seuil").value = "30";
+        document.getElementById("t-trp-km").value = "2.5";
+        document.getElementById("t-cap-camion").value = "120";
+
+        document.getElementById("m-acces").value = "1";
+        document.getElementById("m-config").value = "Échafaudage couverture";
+        document.getElementById("m-structure").value = "Poteaux + moises";
+        document.getElementById("m-garde").value = "Lisses simples";
+        document.getElementById("m-ext").value = "Lisses d'extrémité (0,80 m)";
+        document.getElementById("m-habillage").value = "Échafaudage nu (1 / 24 m²)";
+
+        Object.keys(loadedItems).forEach((k) => delete loadedItems[k]);
+        CONSTRAINTS.forEach((c) => (c.active = false));
+        setConfigFromToutAcces(false);
+        recalculateAll();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".tab-btn").forEach((btn) => {
+          let btnTouchStartX = 0;
+          let btnTouchStartY = 0;
+          let btnTouchMoved = false;
+          let lastTapTs = 0;
+
+          function triggerTabSelection(e) {
+            if (e && e.cancelable) {
+              e.preventDefault();
+            }
+            if (e) {
+              e.stopPropagation();
+            }
+            const now = Date.now();
+            if (now - lastTapTs < 300) return;
+            lastTapTs = now;
+
+            const target = btn.getAttribute("data-tab");
+            touchTracking = false;
+            isHorizontalSwiping = false;
+            swipeTargetTab = null;
+            lastDx = 0;
+            if (clickAnimTimer) {
+              clearTimeout(clickAnimTimer);
+              clickAnimTimer = null;
+            }
+            switchTab(target);
+          }
+
+          btn.addEventListener("touchstart", function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            btnTouchStartX = e.touches[0].clientX;
+            btnTouchStartY = e.touches[0].clientY;
+            btnTouchMoved = false;
+          }, { passive: true });
+
+          btn.addEventListener("touchmove", function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            const dx = Math.abs(e.touches[0].clientX - btnTouchStartX);
+            const dy = Math.abs(e.touches[0].clientY - btnTouchStartY);
+            if (dx > 12 || dy > 12) {
+              btnTouchMoved = true;
+            }
+          }, { passive: true });
+
+          btn.addEventListener("touchend", function (e) {
+            if (btnTouchMoved) {
+              btnTouchMoved = false;
+              return;
+            }
+            triggerTabSelection(e);
+          }, { passive: false });
+
+          btn.addEventListener("click", triggerTabSelection, false);
+        });
+
+        document.getElementById("btn-reset-all-params").addEventListener("click", resetAllParameters);
+
+        const btnCheckAll = document.getElementById("btn-check-all-loaded");
+        const btnUncheckAll = document.getElementById("btn-uncheck-all-loaded");
+        if (btnCheckAll) {
+          btnCheckAll.addEventListener("click", function () {
+            R200_ITEMS.forEach((item) => {
+              loadedItems[item.ref] = true;
+            });
+            updateMateriel();
+          });
+        }
+        if (btnUncheckAll) {
+          btnUncheckAll.addEventListener("click", function () {
+            Object.keys(loadedItems).forEach((k) => delete loadedItems[k]);
+            updateMateriel();
+          });
+        }
+
+        ["p-longueur", "p-hauteur", "p-duree", "p-distance",
+         "t-montage", "t-forfait-loc", "t-sem-supp", "t-trp-forfait",
+         "t-trp-seuil", "t-trp-km", "t-cap-camion"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.addEventListener("input", recalculateAll);
+        });
+
+        document.getElementById("m-acces").addEventListener("input", recalculateAll);
+        document.getElementById("m-config").addEventListener("change", function () {
+          setConfigFromToutAcces(this.value === "Tout accès");
+          recalculateAll();
+        });
+
+        ["m-structure", "m-garde", "m-ext", "m-habillage"].forEach((id) => {
+          document.getElementById(id).addEventListener("change", recalculateAll);
+        });
+
+        const menuBtn = document.getElementById("btn-menu-toggle");
+        const drawer = document.getElementById("drawer-menu");
+        menuBtn.addEventListener("click", function () {
+          setDrawerOpen(!drawer.classList.contains("open"));
+        });
+        document.getElementById("btn-drawer-close").addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+        document.getElementById("drawer-backdrop").addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") setDrawerOpen(false);
+        });
+
+        let clickAnimTimer = null;
+        window.__runClickTabSlide = function (fromTab, toTab, shouldScrollTop) {
+          if (clickAnimTimer) {
+            clearTimeout(clickAnimTimer);
+            clickAnimTimer = null;
+          }
+          const track = buildSwipeStage(fromTab, toTab);
+          if (!track || !swipeStageEl) {
+            if (shouldScrollTop) {
+              try { window.scrollTo(0, 0); } catch (e) {}
+            }
+            return;
+          }
+          const stepW = getSwipeWidth();
+          const targetPanel = toTab === "materiel" ? document.getElementById("tab-materiel") : document.getElementById("tab-prix");
+          const targetH = targetPanel ? (targetPanel.offsetHeight || targetPanel.scrollHeight || 0) : 0;
+          if (targetH > 0) {
+            swipeStageEl.style.transition = "min-height 0.34s cubic-bezier(0.22, 1, 0.36, 1), max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1)";
+            swipeStageEl.style.minHeight = targetH + "px";
+            swipeStageEl.style.maxHeight = targetH + "px";
+          }
+
+          if (shouldScrollTop) {
+            forceScrollTo(0);
+          }
+
+          void track.offsetWidth;
+          requestAnimationFrame(function () {
+            track.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)";
+            track.style.transform = toTab === "materiel" ? `translate3d(${-stepW}px, 0px, 0px)` : "translate3d(0px, 0px, 0px)";
+          });
+
+          clickAnimTimer = setTimeout(function () {
+            clickAnimTimer = null;
+            teardownSwipeStage(false);
+            if (shouldScrollTop) {
+              forceScrollTo(0);
+            }
+          }, 350);
+        };
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchStartTime = 0;
+        let touchTracking = false;
+        let isHorizontalSwiping = false;
+        let swipeTargetTab = null;
+        let lastDx = 0;
+        let swipeStageEl = null;
+        let swipeCommitTimer = null;
+        let savedScrollY = 0;
+
+        function getSwipeWidth() {
+          if (swipeStageEl && swipeStageEl.clientWidth > 0) return swipeStageEl.clientWidth;
+          const dimsWrap = document.getElementById("shared-dims-spacer") || document.getElementById("shared-dims-dropdown");
+          if (dimsWrap && dimsWrap.clientWidth > 0) return dimsWrap.clientWidth;
+          const mainEl = document.querySelector("main");
+          if (mainEl && mainEl.clientWidth > 0) return Math.max(200, mainEl.clientWidth - 28);
+          return Math.max(200, (window.innerWidth || 375) - 28);
+        }
+
+        function forceScrollTo(y) {
+          const targetY = Math.max(0, Math.round(y));
+          const htmlEl = document.documentElement;
+          const prevBehavior = htmlEl ? htmlEl.style.scrollBehavior : "";
+          if (htmlEl) htmlEl.style.scrollBehavior = "auto";
+          try {
+            window.scrollTo({ top: targetY, left: 0, behavior: "instant" });
+          } catch (e) {
+            window.scrollTo(0, targetY);
+          }
+          if (document.documentElement) document.documentElement.scrollTop = targetY;
+          if (document.body) document.body.scrollTop = targetY;
+          if (htmlEl) htmlEl.style.scrollBehavior = prevBehavior;
+        }
+
+        function teardownSwipeStage(restoreScroll) {
+          if (swipeCommitTimer) {
+            clearTimeout(swipeCommitTimer);
+            swipeCommitTimer = null;
+          }
+          const prixPanel = document.getElementById("tab-prix");
+          const matPanel = document.getElementById("tab-materiel");
+          const mainEl = document.querySelector("main");
+          const dimsWrap = document.getElementById("shared-dims-spacer") || document.getElementById("shared-dims-dropdown");
+          const anchorY = typeof savedScrollY === "number" ? savedScrollY : (window.scrollY || window.pageYOffset || 0);
+
+          const fbReset = document.getElementById("m-floating-loaded-bubble");
+          if (fbReset) {
+            fbReset.style.transition = "";
+            fbReset.style.visibility = "";
+            fbReset.style.opacity = "";
+            fbReset.style.transform = "";
+          }
+          [prixPanel, matPanel].forEach(function (panel) {
+            if (!panel) return;
+            panel.style.transform = "";
+            panel.style.transition = "";
+            panel.style.willChange = "";
+            panel.style.opacity = "";
+            panel.style.position = "";
+            panel.style.top = "";
+            panel.style.left = "";
+            panel.style.right = "";
+            panel.style.width = "";
+            panel.style.maxWidth = "";
+            panel.style.overflow = "";
+            panel.style.background = "";
+            panel.style.zIndex = "";
+            panel.style.flex = "";
+            panel.style.minWidth = "";
+            panel.style.display = panel.classList.contains("active") ? "block" : "none";
+          });
+
+          if (swipeStageEl) {
+            swipeStageEl.style.maxHeight = "";
+            swipeStageEl.style.minHeight = "";
+            const track = swipeStageEl.querySelector(".swipe-panels-track");
+            if (mainEl) {
+              if (prixPanel && (!track || prixPanel.parentNode === track)) {
+                mainEl.insertBefore(prixPanel, dimsWrap ? dimsWrap.nextSibling : null);
+              }
+              if (matPanel && (!track || matPanel.parentNode === track)) {
+                mainEl.insertBefore(matPanel, prixPanel ? prixPanel.nextSibling : null);
+              }
+            }
+            if (swipeStageEl.parentNode) {
+              swipeStageEl.parentNode.removeChild(swipeStageEl);
+            }
+            swipeStageEl = null;
+          }
+
+          if (restoreScroll) {
+            forceScrollTo(anchorY);
+            requestAnimationFrame(function () {
+              forceScrollTo(anchorY);
+            });
+          }
+        }
+
+        function buildSwipeStage(fromTab, toTab) {
+          teardownSwipeStage(false);
+          const mainEl = document.querySelector("main");
+          const dimsWrap = document.getElementById("shared-dims-spacer") || document.getElementById("shared-dims-dropdown");
+          const prixPanel = document.getElementById("tab-prix");
+          const matPanel = document.getElementById("tab-materiel");
+          if (!mainEl || !prixPanel || !matPanel) return null;
+
+          const currentScrollY = window.scrollY || window.pageYOffset || 0;
+          const activePanel = fromTab === "materiel" ? matPanel : prixPanel;
+          const prevActiveHeight = activePanel.offsetHeight || activePanel.scrollHeight || 0;
+
+
+
+          const stage = document.createElement("div");
+          stage.id = "swipe-panels-stage";
+          stage.style.position = "relative";
+          stage.style.width = "100%";
+          stage.style.overflow = "hidden";
+          stage.style.background = "var(--bg)";
+          stage.style.borderRadius = "var(--radius)";
+
+          const track = document.createElement("div");
+          track.className = "swipe-panels-track";
+          track.style.display = "flex";
+          track.style.flexDirection = "row";
+          track.style.alignItems = "flex-start";
+          track.style.width = "200%";
+          track.style.transition = "none";
+          track.style.willChange = "transform";
+
+          [prixPanel, matPanel].forEach(function (panel) {
+            panel.classList.remove("tab-animating-left", "tab-animating-right");
+            panel.style.display = "block";
+            panel.style.flex = "0 0 50%";
+            panel.style.width = "50%";
+            panel.style.minWidth = "50%";
+            panel.style.maxWidth = "50%";
+            panel.style.overflow = "hidden";
+            panel.style.opacity = "1";
+            panel.style.position = "relative";
+            panel.style.transform = "none";
+            panel.style.transition = "none";
+            panel.style.background = "transparent";
+            track.appendChild(panel);
+          });
+
+          const stepW = getSwipeWidth();
+          track.style.transform = fromTab === "prix" ? "translate3d(0px, 0px, 0px)" : `translate3d(${-stepW}px, 0px, 0px)`;
+
+          stage.appendChild(track);
+          if (dimsWrap && dimsWrap.parentNode === mainEl) {
+            mainEl.insertBefore(stage, dimsWrap.nextSibling);
+          } else {
+            mainEl.appendChild(stage);
+          }
+
+          swipeStageEl = stage;
+
+          // Keep at least the previous active panel height during swipe so the document
+          // does not shrink and pull window scrollY back toward the top.
+          const targetPanel = toTab === "prix" ? prixPanel : matPanel;
+          const targetH = targetPanel.offsetHeight || targetPanel.scrollHeight || 0;
+          const stageH = Math.max(prevActiveHeight, targetH);
+          if (stageH > 0) {
+            stage.style.minHeight = stageH + "px";
+            stage.style.maxHeight = stageH + "px";
+          }
+
+          forceScrollTo(currentScrollY);
+          return track;
+        }
+
+        document.addEventListener("touchstart", function (e) {
+          if (e.touches.length !== 1) {
+            touchTracking = false;
+            return;
+          }
+          if (drawer && drawer.classList.contains("open")) {
+            touchTracking = false;
+            return;
+          }
+          if (e.target.closest("select, aside, header, #shared-dims-dropdown")) {
+            touchTracking = false;
+            return;
+          }
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          touchStartTime = Date.now();
+          savedScrollY = window.scrollY || window.pageYOffset || 0;
+          lastDx = 0;
+          isHorizontalSwiping = false;
+          swipeTargetTab = null;
+          touchTracking = true;
+        }, { passive: true });
+
+        document.addEventListener("touchmove", function (e) {
+          if (!touchTracking || !e.touches || e.touches.length !== 1) return;
+          const dx = e.touches[0].clientX - touchStartX;
+          const dy = e.touches[0].clientY - touchStartY;
+          const absX = Math.abs(dx);
+          const absY = Math.abs(dy);
+
+          if (!isHorizontalSwiping) {
+            if (absX > 12 && absX > absY * 1.25) {
+              const desiredTab = dx < 0 ? "materiel" : "prix";
+              if (desiredTab !== currentTabName) {
+                isHorizontalSwiping = true;
+                swipeTargetTab = desiredTab;
+                buildSwipeStage(currentTabName, swipeTargetTab);
+              }
+            } else if (absY > 14 && absY > absX * 1.3) {
+              touchTracking = false;
+              return;
+            }
+          }
+
+          if (isHorizontalSwiping && swipeTargetTab && swipeStageEl) {
+            lastDx = dx;
+            const track = swipeStageEl.querySelector(".swipe-panels-track");
+            if (!track) return;
+            const stepW = getSwipeWidth();
+            if (swipeTargetTab === "materiel") {
+              const clampedDx = Math.min(0, Math.max(-stepW, dx));
+              const prog = Math.abs(clampedDx) / stepW;
+              track.style.transform = `translate3d(${clampedDx}px, 0px, 0px)`;
+              setTabThumbProgress(prog, false, true);
+              const fb = document.getElementById("m-floating-loaded-bubble");
+              if (fb) {
+                fb.style.transition = "none";
+                fb.style.visibility = prog > 0.02 ? "visible" : "hidden";
+                fb.style.opacity = String(prog);
+                fb.style.transform = `translateY(${(1 - prog) * 10}px)`;
+              }
+            } else {
+              const clampedDx = Math.max(0, Math.min(stepW, dx));
+              const rem = 1 - clampedDx / stepW;
+              track.style.transform = `translate3d(${-stepW + clampedDx}px, 0px, 0px)`;
+              setTabThumbProgress(rem, false, true);
+              const fb = document.getElementById("m-floating-loaded-bubble");
+              if (fb) {
+                fb.style.transition = "none";
+                fb.style.visibility = rem > 0.02 ? "visible" : "hidden";
+                fb.style.opacity = String(rem);
+                fb.style.transform = `translateY(${(1 - rem) * 10}px)`;
+              }
+            }
+          }
+        }, { passive: true });
+
+        function finishTouchSwipe() {
+          if (!touchTracking) return;
+          touchTracking = false;
+          if (!isHorizontalSwiping || !swipeTargetTab || !swipeStageEl) {
+            isHorizontalSwiping = false;
+            swipeTargetTab = null;
+            teardownSwipeStage(false);
+            return;
+          }
+
+          const track = swipeStageEl.querySelector(".swipe-panels-track");
+          const stepW = getSwipeWidth();
+          const absDx = Math.abs(lastDx);
+          const elapsed = Math.max(1, Date.now() - touchStartTime);
+          const velocity = absDx / elapsed;
+          const commit = absDx >= Math.min(90, stepW * 0.24) || (absDx >= 36 && velocity >= 0.45);
+          const targetTab = swipeTargetTab;
+          const anchorY = savedScrollY;
+
+          isHorizontalSwiping = false;
+          swipeTargetTab = null;
+          lastDx = 0;
+
+          if (!track) {
+            teardownSwipeStage(false);
+            if (commit) {
+              switchTab(targetTab, { skipAnim: true, preserveScroll: true });
+              forceScrollTo(anchorY);
+            }
+            return;
+          }
+
+          track.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+          if (commit) {
+            track.style.transform = targetTab === "materiel" ? `translate3d(${-stepW}px, 0px, 0px)` : "translate3d(0px, 0px, 0px)";
+            setTabThumbProgress(targetTab === "materiel" ? 1 : 0, true, true);
+            swipeCommitTimer = setTimeout(function () {
+              const nav = document.querySelector(".bottom-pill-nav");
+              if (nav) nav.classList.remove("swiping");
+              teardownSwipeStage(false);
+              switchTab(targetTab, { skipAnim: true, preserveScroll: true });
+              forceScrollTo(anchorY);
+              requestAnimationFrame(function () {
+                forceScrollTo(anchorY);
+              });
+            }, 220);
+          } else {
+            track.style.transform = targetTab === "materiel" ? "translate3d(0px, 0px, 0px)" : `translate3d(${-stepW}px, 0px, 0px)`;
+            setTabThumbProgress(targetTab === "materiel" ? 0 : 1, true, true);
+            swipeCommitTimer = setTimeout(function () {
+              const nav = document.querySelector(".bottom-pill-nav");
+              if (nav) nav.classList.remove("swiping");
+              teardownSwipeStage(true);
+            }, 220);
+          }
+        }
+
+        document.addEventListener("touchend", finishTouchSwipe, { passive: true });
+        document.addEventListener("touchcancel", finishTouchSwipe, { passive: true });
+
+        [
+          ["btn-duree-dropdown", "panel-duree-dropdown"],
+          ["btn-contraintes-dropdown", "panel-contraintes-dropdown"],
+          ["btn-config-dropdown", "panel-config-dropdown"]
+        ].forEach(function (pair) {
+          const tgl = document.getElementById(pair[0]);
+          const pnl = document.getElementById(pair[1]);
+          if (tgl && pnl) {
+            tgl.addEventListener("click", function () {
+              const isOpen = pnl.classList.contains("open");
+              pnl.classList.toggle("open", !isOpen);
+              tgl.setAttribute("aria-expanded", String(!isOpen));
+            });
+          }
+        });
+
+        const devisInfoToggle = document.getElementById("btn-devis-info-toggle");
+        const devisInfoPanel = document.getElementById("p-devis-info-panel");
+        if (devisInfoToggle && devisInfoPanel) {
+          devisInfoToggle.addEventListener("click", function () {
+            const isOpen = devisInfoPanel.classList.contains("open");
+            devisInfoPanel.classList.toggle("open", !isOpen);
+            devisInfoToggle.setAttribute("aria-expanded", String(!isOpen));
+          });
+        }
+
+        const dimsToggle = document.getElementById("btn-dims-dropdown");
+        const dimsPanel = document.getElementById("dims-dropdown-panel");
+        const dimsWrap = document.getElementById("shared-dims-spacer") || document.getElementById("shared-dims-dropdown");
+        const dimsLabel = document.getElementById("dims-toggle-label");
+        let dimsCloseTimer = null;
+
+        if (dimsToggle && dimsPanel) {
+          dimsToggle.addEventListener("click", function () {
+            const isOpen = dimsPanel.classList.contains("open");
+            if (dimsCloseTimer) {
+              clearTimeout(dimsCloseTimer);
+              dimsCloseTimer = null;
+            }
+
+            if (!isOpen) {
+              dimsPanel.classList.remove("closing");
+              void dimsPanel.offsetWidth;
+              dimsPanel.classList.add("open");
+              if (dimsWrap) dimsWrap.classList.add("is-open");
+              dimsToggle.setAttribute("aria-expanded", "true");
+              if (dimsLabel) dimsLabel.textContent = "Fermer";
+            } else {
+              dimsPanel.classList.remove("open");
+              if (dimsWrap) dimsWrap.classList.remove("is-open");
+              void dimsPanel.offsetWidth;
+              dimsPanel.classList.add("closing");
+              dimsToggle.setAttribute("aria-expanded", "false");
+              if (dimsLabel) dimsLabel.textContent = "Modifier";
+
+              dimsCloseTimer = setTimeout(function () {
+                dimsPanel.classList.remove("closing");
+                dimsCloseTimer = null;
+              }, 400);
+            }
+          });
+        }
+
+        window.addEventListener("resize", function () {
+          document.body.classList.toggle("tab-materiel-active", currentTabName === "materiel");
+      syncTabThumb(currentTabName, false);
+          syncDimsStickyTop();
+        });
+      }
+
+      function syncDimsStickyTop() {
+        const headerEl = document.querySelector("header");
+        const dimsBar = document.getElementById("shared-dims-dropdown");
+        const dimsSpacer = document.getElementById("shared-dims-spacer");
+        if (headerEl && dimsBar) {
+          const gap = 10;
+          const headerH = headerEl.offsetHeight || 56;
+          const topOffset = headerH + gap;
+          dimsBar.style.top = topOffset + "px";
+          const mainEl = document.querySelector("main");
+          const maxW = mainEl ? Math.max(252, mainEl.clientWidth - 14) : Math.max(252, window.innerWidth - 14);
+          dimsBar.style.width = maxW + "px";
+          if (dimsSpacer) {
+            const collapsedH = dimsBar.querySelector(".dims-dropdown-toggle");
+            const h = collapsedH ? collapsedH.offsetHeight : 56;
+            dimsSpacer.style.height = (h + 10) + "px";
+          }
+        }
+      }
+
+      syncDimsStickyTop();
+      syncTabThumb(currentTabName, false);
+      bindEvents();
+      setConfigFromToutAcces(false);
+      recalculateAll();
+      syncDimsStickyTop();
+      requestAnimationFrame(syncDimsStickyTop);
+      window.addEventListener("load", syncDimsStickyTop);
+    })();
+  </script>
+
+</body>
+</html>
