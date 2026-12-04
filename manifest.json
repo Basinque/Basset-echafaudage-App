@@ -5,7 +5,8 @@
   "name": "Basset Echafaudages",
   "orientation": "any",
   "scope": "/",
-  "short_name": "Bassetechafaudages",
+  "short_name": "bassetechafaudages",
   "start_url": "/",
-  "theme_color": "#ffffff"
+  "theme_color": "#000000",
+  "lang": "fr"
 }
