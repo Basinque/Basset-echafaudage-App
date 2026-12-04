@@ -1,0 +1,11 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Basset Echafaudages",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Bassetechafaudages",
+  "start_url": "/",
+  "theme_color": "#ffffff"
+}
