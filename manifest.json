@@ -4,9 +4,9 @@
   "display": "standalone",
   "name": "Basset Echafaudages",
   "orientation": "any",
-  "scope": "/",
+  "scope": "/Basset-echafaudage-App/",
   "short_name": "bassetechafaudages",
-  "start_url": "/",
+  "start_url": "/Basset-echafaudage-App/",
   "theme_color": "#000000",
   "lang": "fr",
   "icons": [
